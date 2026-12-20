@@ -81,7 +81,7 @@ humidifier's device by translation key. Config: `entity` (required),
 `target_humidity_entity`, `humidity_entity` (the ring reading), `name`,
 `layout` (`full`, `compact`, or `expandable`: compact with a chevron to open
 the full card; the open state isn't saved), `humidity_automation`,
-`display_lock_automation`, `resume_automation`, and overrides such as `filter_entity`. It has a visual editor (`ha-form`). It uses
+`display_lock_automation`, and overrides such as `filter_entity`. It has a visual editor (`ha-form`). It uses
 the theme's card background and text colours (the owner didn't want the app's
 blue background). The owner's Home view uses it with
 `input_number.target_humidity` and `sensor.average_humidity`.
@@ -104,21 +104,16 @@ on immediately when it reads off, when the humidifier turns on, and when
 low water clears. The last two re-send the lock even if the cloud still says
 locked, because the cloud lags.
 
-`resume_automation` adds a **Resume after refill** switch to the Dry Mode
-settings dialog, which turns that automation on or off, and the out-of-water
-alert then says the unit will turn back on. Seen on 2026-11-26: out of
-water → dries (`dry`) → switches itself off. After a refill and power-on it
-came back in its old mode and mist level with the Average automation still
-on, so resuming only needs `humidifier.turn_on`. The owner's
-`automation.humidifier_resume_after_refill` sets
-`input_boolean.humidifier_resume_pending` when low water turns on while
-running. Once the tank is put back (`water_tank_lifted` on → off, or low
-water clears) it clears the flag and, if the unit is still off, turns it on.
-Turning it on by hand clears the flag only if the cloud already reports the
-tank back: the cloud lags ~1 min, and on 2026-12-20 a hand power-on at 00:17:51
-(tank still reported lifted until 00:18:42) cleared the flag too early, so
-nothing was resumed. The cloud reports the tank being lifted even while the
-unit is off.
+**Resume button:** when the unit is off and the cloud reports low water or the
+tank lifted (not while drying), the out-of-water alert shows a **Resume**
+button that calls `humidifier.turn_on`. Seen on 2026-11-26: out of water →
+dries (`dry`) → switches itself off; after a refill and power-on it came
+back in its old mode and mist level with the Average automation still on, so
+resuming only needs `humidifier.turn_on`. The cloud does not notice the tank
+being put back until the unit is powered on (2026-12-20: power-on 00:17:51,
+tank reported back 00:18:42), so an automation waiting for the tank sensors
+cannot resume it; the button is the trigger. An earlier automation-based
+`resume_automation` option was removed for this reason.
 
 ## Running tests
 

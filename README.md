@@ -55,10 +55,10 @@ entity: humidifier.humidifier
 It finds the humidifier's other entities by itself and has a visual editor.
 Options include `layout` (`full`, `compact` or `expandable`),
 `target_humidity_entity`, `humidity_entity`, `name`,
-`humidity_automation`, `display_lock_automation` (adds an Auto Lock tile
-that turns an automation of yours, one that relocks the display, on or off)
-and `resume_automation` (adds a Resume after refill switch to the Dry Mode
-settings for an automation that turns the unit back on after a refill).
+`humidity_automation` and `display_lock_automation` (adds an Auto Lock tile
+that turns an automation of yours, one that relocks the display, on or off).
+After the unit dries and switches itself off when out of water, the alert
+shows a Resume button that turns it back on in its last mode.
 
 ### Developer action
 
