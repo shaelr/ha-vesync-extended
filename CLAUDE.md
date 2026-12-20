@@ -113,8 +113,11 @@ on, so resuming only needs `humidifier.turn_on`. The owner's
 `automation.humidifier_resume_after_refill` sets
 `input_boolean.humidifier_resume_pending` when low water turns on while
 running. Once the tank is put back (`water_tank_lifted` on → off, or low
-water clears) and the unit is off, it turns the unit on. Turning it on by
-hand clears the flag. The cloud reports the tank being lifted even while the
+water clears) it clears the flag and, if the unit is still off, turns it on.
+Turning it on by hand clears the flag only if the cloud already reports the
+tank back: the cloud lags ~1 min, and on 2026-12-20 a hand power-on at 00:17:51
+(tank still reported lifted until 00:18:42) cleared the flag too early, so
+nothing was resumed. The cloud reports the tank being lifted even while the
 unit is off.
 
 ## Running tests
